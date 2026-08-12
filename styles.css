@@ -1,0 +1,556 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    background: #08090d;
+    color: #ffffff;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   PÁGINA
+========================= */
+
+.pagina {
+    width: min(1100px, 100%);
+
+    margin: 0 auto;
+
+    background: #0c101a;
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    width: 100%;
+
+    min-height: 80px;
+
+    padding: 0 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #0c101a;
+
+    position: relative;
+    z-index: 10;
+}
+
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 32px;
+    height: auto;
+
+    display: block;
+}
+
+
+nav {
+    display: flex;
+    align-items: center;
+
+    gap: 45px;
+}
+
+
+nav a {
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    transition: color 0.2s ease;
+}
+
+
+nav a:hover {
+    color: #e62429;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    position: relative;
+
+    min-height: 470px;
+
+    padding: 45px 40px 40px;
+
+    display: grid;
+
+    grid-template-columns: 45% 55%;
+
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            transparent 49.8%,
+            rgba(255, 255, 255, 0.08) 50%,
+            transparent 50.2%
+        ),
+        #0c101a;
+}
+
+
+/* segunda linha diagonal */
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            125deg,
+            transparent 65%,
+            rgba(255, 255, 255, 0.07) 65.1%,
+            transparent 65.3%
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   TEXTO DO HERO
+========================= */
+
+.hero-conteudo {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+
+    padding-left: 5px;
+}
+
+
+.logo-aranha {
+    width: 175px;
+    height: auto;
+
+    display: block;
+
+    margin-bottom: 25px;
+}
+
+
+.hero-conteudo p {
+    width: 100%;
+    max-width: 420px;
+
+    margin-bottom: 25px;
+
+    color: #eeeeee;
+
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+
+/* =========================
+   BOTÃO
+========================= */
+
+.botao {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 180px;
+
+    padding: 12px 22px;
+
+    border-radius: 5px;
+
+    background: #ed1c24;
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.botao:hover {
+    background: #ff3038;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   HOMEM-ARANHA
+========================= */
+
+.homem-aranha {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.homem-aranha img {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+
+    display: block;
+
+    object-fit: contain;
+}
+
+
+/* =========================
+   INFORMAÇÕES
+========================= */
+
+.sobre {
+    position: relative;
+    z-index: 3;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 50px;
+
+    padding: 42px 40px 45px;
+
+    background: #111a29;
+}
+
+
+.sobre article {
+    min-width: 0;
+}
+
+
+.sobre h2 {
+    margin-bottom: 15px;
+
+    color: #ffffff;
+
+    font-size: 17px;
+    font-weight: 500;
+}
+
+
+.sobre p {
+    color: #d1d1d1;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    padding: 25px;
+
+    text-align: center;
+
+    background: #08090d;
+
+    color: #777777;
+
+    font-size: 11px;
+}
+
+
+/* ==================================================
+   TABLET
+================================================== */
+
+@media (max-width: 800px) {
+
+    .navbar {
+        padding: 0 25px;
+    }
+
+
+    nav {
+        gap: 25px;
+    }
+
+
+    .hero {
+        grid-template-columns: 1fr;
+
+        padding: 40px 30px 20px;
+
+        text-align: center;
+    }
+
+
+    .hero-conteudo {
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        padding: 0;
+    }
+
+
+    .hero-conteudo p {
+        max-width: 500px;
+    }
+
+
+    .homem-aranha {
+        order: -1;
+
+        margin-bottom: 10px;
+    }
+
+
+    .homem-aranha img {
+        max-width: 500px;
+    }
+
+
+    .sobre {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+
+        padding: 40px 30px;
+    }
+
+
+    .sobre article {
+        text-align: center;
+    }
+
+}
+
+
+/* ==================================================
+   CELULAR
+================================================== */
+
+@media (max-width: 500px) {
+
+    .pagina {
+        width: 100%;
+    }
+
+
+    /* NAV */
+
+    .navbar {
+        min-height: 65px;
+
+        padding: 0 20px;
+    }
+
+
+    .logo img {
+        width: 27px;
+    }
+
+
+    nav {
+        gap: 18px;
+    }
+
+
+    nav a {
+        font-size: 11px;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        min-height: auto;
+
+        padding: 25px 20px 30px;
+    }
+
+
+    .homem-aranha {
+        margin-bottom: 5px;
+    }
+
+
+    .homem-aranha img {
+        width: 115%;
+
+        max-width: none;
+
+        margin-left: -7.5%;
+    }
+
+
+    .logo-aranha {
+        width: 160px;
+
+        margin-bottom: 20px;
+    }
+
+
+    .hero-conteudo p {
+        max-width: 330px;
+
+        font-size: 12px;
+
+        line-height: 1.55;
+
+        margin-bottom: 22px;
+    }
+
+
+    .botao {
+        width: 180px;
+
+        min-height: 38px;
+    }
+
+
+    /* INFORMAÇÕES */
+
+    .sobre {
+        grid-template-columns: 1fr;
+
+        gap: 28px;
+
+        padding: 35px 25px;
+    }
+
+
+    .sobre article {
+        text-align: center;
+    }
+
+
+    .sobre h2 {
+        font-size: 16px;
+
+        margin-bottom: 10px;
+    }
+
+
+    .sobre p {
+        max-width: 310px;
+
+        margin: 0 auto;
+
+        font-size: 11px;
+
+        line-height: 1.5;
+    }
+
+
+    /* FOOTER */
+
+    footer {
+        padding: 20px;
+
+        font-size: 10px;
+    }
+
+}
+
+
+/* ==================================================
+   CELULARES MUITO PEQUENOS
+================================================== */
+
+@media (max-width: 360px) {
+
+    nav {
+        gap: 12px;
+    }
+
+
+    nav a {
+        font-size: 10px;
+    }
+
+
+    .navbar {
+        padding: 0 15px;
+    }
+
+
+    .hero {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+
+    .logo-aranha {
+        width: 145px;
+    }
+
+
+    .hero-conteudo p {
+        font-size: 11px;
+    }
+
+
+    .sobre {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+}
